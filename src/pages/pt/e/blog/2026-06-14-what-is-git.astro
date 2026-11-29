@@ -19,6 +19,8 @@ const description = 'O Git é um sistema de controlo de versões distribuído qu
 
   <p>Se escreves código, vais encontrar o <strong>Git</strong> logo no primeiro dia. É a ferramenta que quase todos os projetos de software usam para acompanhar as alterações, e a base por baixo do GitHub, do GitLab e do fluxo de trabalho de desenvolvimento moderno. Este guia explica o que é o Git, o punhado de conceitos que o tornam evidente, porque é importante e em que difere do GitHub.</p>
 
+  <p class="note">O Git não precisa de servidor, mas um remoto partilhado pode ser qualquer máquina Linux acessível por SSH (<code>git clone utilizador@servidor:/srv/git/projeto.git</code>). Para um servidor Git privado com interface web, basta um <a href="/go/cloud.html" rel="sponsored nofollow noopener" target="_blank">droplet da DigitalOcean</a> ou um <a href="https://www.tkqlhce.com/click-101807052-17389597?sid=coldwa-pt-git-top" rel="sponsored nofollow noopener" target="_blank">Cloud VPS da Contabo</a> (links de afiliado): a documentação do Gitea indica que 2 núcleos e 1 GB de RAM costumam chegar para equipas pequenas. Se o correres em Docker, lê antes a nossa nota sobre <a href="/pt/e/blog/2026-07-13-gitea-docker-cve-2026-20896.html">a vulnerabilidade da imagem Docker do Gitea</a>.</p>
+
   <h2>A definição curta</h2>
   <p><strong>O Git é um sistema de controlo de versões distribuído: regista o histórico de alterações de um conjunto de ficheiros para que possas revê-lo, ramificar, fundir, colaborar e voltar atrás.</strong> Criado por Linus Torvalds em 2005 para gerir o kernel do Linux, é hoje o padrão de facto. „Distribuído“ significa que cada cópia do projeto carrega o seu histórico completo - podes trabalhar, fazer commit e consultar o histórico totalmente offline.</p>
 
