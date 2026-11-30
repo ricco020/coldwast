@@ -5,12 +5,12 @@ const title = 'Install Haskell with GHCup: the 2026 toolchain guide (GHC, Cabal,
 const description = 'GHCup is the recommended way to install and manage the Haskell toolchain in 2026. How to install GHC, cabal-install, Stack and the Haskell Language Server, switch versions, and fix the common pitfalls - on Linux, macOS and Windows.';
 ---
 <Base title={title} description={description} path={path} type="article"
-  image="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1200&q=80&auto=format&fit=crop" datePublished="2026-06-14" dateModified="2026-11-19">
+  image="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1200&q=80&auto=format&fit=crop" datePublished="2026-06-14" dateModified="2026-11-30">
   <div class="reading">
   <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/e">Guides</a><span>/</span>Install Haskell with GHCup</nav>
   <p class="kicker">Haskell · toolchain · setup</p>
   <h1>Install Haskell with GHCup: the 2026 toolchain guide</h1>
-  <div class="artmeta"><span>By Coldwast</span><span>Updated Nov 19, 2026</span><span>7 min read</span><span class="tag">#haskell</span><span class="tag">#ghcup</span><span class="tag">#cabal</span></div>
+  <div class="artmeta"><span>By Coldwast</span><span>Updated Nov 30, 2026</span><span>7 min read</span><span class="tag">#haskell</span><span class="tag">#ghcup</span><span class="tag">#cabal</span></div>
   <nav class="toc" id="toc"></nav>
   <figure>
     <img class="hero" src="https://images.unsplash.com/photo-1610986603166-f78428624e76?w=1200&q=80&auto=format&fit=crop" alt="Syntax-highlighted source code on a dark screen" width="1200" height="420" loading="eager" />
@@ -18,6 +18,8 @@ const description = 'GHCup is the recommended way to install and manage the Hask
   </figure>
 
   <p>If you are starting with Haskell in 2026, the question "how do I install it?" has one clear answer: <strong>GHCup</strong>. It is the official, cross-platform installer and version manager for the whole toolchain - the compiler (<code>GHC</code>), the build tool (<code>cabal-install</code>), <code>Stack</code>, and the editor backend (<code>HLS</code>, the Haskell Language Server). This guide walks through a clean install, switching versions, and the pitfalls people hit most often.</p>
+
+  <p class="note">Installing on a Linux server rather than your laptop (to build in the cloud, run a Haskell web service or a self-hosted CI runner)? The <a href="#linux-server">Linux server section</a> below lists the Ubuntu packages and the non-interactive command. Any Ubuntu VPS works, for example a <a href="/go/cloud.html" rel="sponsored nofollow noopener" target="_blank">DigitalOcean droplet</a> or a <a href="https://www.tkqlhce.com/click-101807052-17389597?sid=coldwa-en-ghcup-top" rel="sponsored nofollow noopener" target="_blank">Contabo Cloud VPS</a> (affiliate links).</p>
 
   <h2>What GHCup actually manages</h2>
   <p>GHCup is a single tool that installs and switches between multiple versions of each component, so you are never locked to one compiler:</p>
@@ -61,6 +63,13 @@ mkdir hello &amp;&amp; cd hello
 cabal init --simple --non-interactive
 cabal run</code></pre>
   <p>If that prints output, your toolchain is healthy. From here, the build itself is parallel by default - see our guide on <a href="/e/blog/2011-08-22-GSoC-Final.html">how Cabal uses your cores</a>, and the deeper changes that landed in <a href="/e/blog/2017-09-09-Cabal-2-0.html">Cabal 2.0 and the new-build model</a>.</p>
+
+  <h2 id="linux-server">On a Linux server or in CI (Ubuntu, no prompts)</h2>
+  <p>On a fresh Ubuntu machine, GHCup first needs the system libraries GHC links against. Its system requirements page lists them for Ubuntu 23 and later (checked on haskell.org on 30 November 2026):</p>
+  <pre><code>sudo apt-get install build-essential curl libffi-dev libffi8ubuntu1 libgmp-dev libgmp10 libncurses-dev</code></pre>
+  <p>For a server or a CI job, the GHCup guide gives this non-interactive form, which installs only <code>ghcup</code> itself without asking questions:</p>
+  <pre><code>{`curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | BOOTSTRAP_HASKELL_NONINTERACTIVE=1 BOOTSTRAP_HASKELL_MINIMAL=1 sh`}</code></pre>
+  <p>Then install exactly the versions the project pins, so the server builds with the same compiler as your machine: <code>~/.ghcup/bin/ghcup install ghc --set 9.10.1</code> and <code>~/.ghcup/bin/ghcup install cabal recommended</code>. Run it as a normal user, not root, as GHCup asks. On Debian 13 the package list differs slightly (<code>libffi8</code>, <code>libncurses6</code>, <code>libtinfo6</code>, <code>pkg-config</code>): copy it from the same requirements page.</p>
 
   <h2>On Windows: the install command and the errors people hit</h2>
   <p>Paste this in a normal PowerShell window, <strong>not</strong> an administrator one: the GHCup documentation says its commands "should be run as non-root/non-admin user". This is the command published on haskell.org/ghcup (checked 19 November 2026):</p>
