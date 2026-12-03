@@ -2,6 +2,9 @@
 export const SELLING_APPS = [
   {
     id: 'mileagetracker',
+    asc: '6802858529',
+    price: 'Free to download; Pro lifetime 7.99 EUR (one-time purchase).',
+
     pkg: 'com.play3rs.mileagetracker',
     title: 'IRS Mileage Tracker: Tax Log',
     shortDesc: 'Mileage log book & tracker for IRS taxes. No GPS or account. PDF/CSV export.',
@@ -20,6 +23,8 @@ export const SELLING_APPS = [
   },
   {
     id: 'contractmaker',
+    price: 'Free to download; contract PDF export 1.99 EUR per export.',
+
     pkg: 'com.play3rs.contractmaker',
     title: 'Contract & Agreement Maker',
     shortDesc: 'Make contracts, sign & export PDF. 8 templates: NDA, service, loan & more.',
@@ -36,6 +41,9 @@ export const SELLING_APPS = [
   },
   {
     id: 'carmaintenance',
+    asc: '6802857491',
+    price: 'Free to download; Pro lifetime 12.99 EUR (monthly 2.99 EUR).',
+
     pkg: 'com.play3rs.carmaintenance',
     title: 'Oil Change Reminder & Car Log',
     shortDesc: 'Car maintenance schedule tracker & service history log: oil, tires, fuel.',
@@ -52,6 +60,9 @@ export const SELLING_APPS = [
   },
   {
     id: 'golfscorecard',
+    asc: '6802848773',
+    price: 'Free to download; Pro unlock 14.99 EUR (monthly 2.99 EUR).',
+
     pkg: 'com.play3rs.golfscorecard',
     title: 'Stableford Golf Scorecard',
     shortDesc: 'Offline golf score keeper: 4 players, net, putts, any course. No account or GPS.',
@@ -68,6 +79,9 @@ export const SELLING_APPS = [
   },
   {
     id: 'resumebuilder',
+    asc: '6802866391',
+    price: 'Free to download; Pro lifetime 9.99 EUR (annual 14.99 EUR).',
+
     pkg: 'com.play3rs.resumebuilder',
     title: 'Resume Builder No Sign Up: PDF',
     shortDesc: 'Offline resume builder, no sign up: ATS resume template, PDF export, no account.',
@@ -84,6 +98,9 @@ export const SELLING_APPS = [
   },
   {
     id: 'passportphoto',
+    asc: '6802859295',
+    price: 'Free to download; Pro lifetime 16.99 EUR (monthly 4.99 EUR).',
+
     pkg: 'com.play3rs.passportphoto',
     title: 'DV Lottery & Green Card Photo',
     shortDesc: '2x2 photo maker: US passport, ID, visa, green card & DV lottery. 4x6 print sheet.',
@@ -100,6 +117,9 @@ export const SELLING_APPS = [
   },
   {
     id: 'pomodoro',
+    asc: '6802858611',
+    price: 'Free to download; Pro lifetime 7.99 EUR (monthly 2.49 EUR).',
+
     pkg: 'com.play3rs.pomodoro',
     title: 'Pomodoro Timer: Tomato Garden',
     shortDesc: 'Tomato timer that grows a garden as you focus. Study timer, tasks and stats.',
@@ -116,6 +136,8 @@ export const SELLING_APPS = [
   },
   {
     id: 'compass',
+    price: 'Free, no in-app purchase, no ads.',
+
     pkg: 'com.play3rs.compass',
     title: 'Compass: Digital & Offline',
     shortDesc: 'Precise digital compass. 100% offline, no GPS, no location permission.',
@@ -132,6 +154,9 @@ export const SELLING_APPS = [
   },
   {
     id: 'chordfinder',
+    asc: '6802848713',
+    price: 'Free to download; Pro unlock 9.99 EUR (monthly 2.49 EUR).',
+
     pkg: 'com.play3rs.chordfinder',
     title: 'Reverse Chord Finder & Capo',
     shortDesc: 'Name any guitar chord by fingering. Left-handed mode, capo converter, tuner.',
@@ -148,6 +173,9 @@ export const SELLING_APPS = [
   },
   {
     id: 'certificatemaker',
+    asc: '6802848620',
+    price: 'Free to download; Pro lifetime 39.99 EUR (monthly 4.99 EUR, annual 22.99 EUR).',
+
     pkg: 'com.play3rs.certificatemaker',
     title: 'Certificate Maker: Diploma PDF',
     shortDesc: 'Certificate & diploma maker: award template PDF. Offline, no account.',

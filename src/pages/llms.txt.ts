@@ -1,5 +1,6 @@
 import { guides } from '../data/guides.js';
 import { SELLING_APPS } from '../data/android-apps.js';
+import { ALL_APPS } from '../data/all-apps.js';
 
 const SITE = 'https://coldwa.st';
 
@@ -74,6 +75,9 @@ export async function GET() {
 
   const appsSection = `## Android & iOS mobile apps\n\nFree and premium Android apps on Google Play. Categories: Productivity, Finance, Tools, Health, Music, Sports, Photography.\n\n${SELLING_APPS.map(appLine).join('\n')}`;
   sections.push(appsSection);
+
+  const allAppsSection = `## All our mobile apps (full catalog)\n\nEvery app published by Play3rs on Google Play and the App Store, one line each with both store links.\n\n${ALL_APPS.map((a) => `- [${a.title}](${a.playUrl}) - App Store: ${a.ascUrl}`).join('\n')}`;
+  sections.push(allAppsSection);
 
   const text = `${HEADER}\n${sections.join('\n\n')}\n${FOOTER}`;
   return new Response(text, {

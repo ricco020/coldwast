@@ -60,6 +60,19 @@ const schema = JSON.stringify({
       <a href={app.playUrl} rel="noopener" style="font-weight:600">
         Download on Google Play
       </a>
+      {app.asc && (
+        <>
+          {' '}
+          &middot;{' '}
+          <a href={`https://apps.apple.com/app/id${app.asc}`} rel="noopener" style="font-weight:600">
+            Download on the App Store
+          </a>
+        </>
+      )}
+    </p>
+
+    <p>
+      <strong>Price:</strong> {app.price}
     </p>
 
     <h2>Frequently asked questions</h2>
