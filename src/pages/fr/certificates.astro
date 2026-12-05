@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title='Générateur de certificats en masse : des centaines de PDF à partir d’un CSV' description='Générez des attestations de formation ou de présence en masse : importez un CSV de noms, prévisualisez 3 PDF filigranés gratuitement, puis téléchargez un ZIP de 200 certificats propres pour 19 EUR. Aucun compte requis pour l’aperçu.' path="/fr/certificates.html" lang="fr">
+  <div class="reading">
+  <p class="kicker" style="margin-top:30px">Coldwast</p>
+  <h1>Générateur de certificats en masse : des centaines de PDF à partir d’un CSV</h1>
+  <p>Organismes de formation, webinaires, clubs sportifs et écoles doivent tous délivrer une attestation par participant en fin de session, et il peut y en avoir des dizaines ou des centaines. Importez un CSV avec une ligne par personne, regardez un aperçu gratuit, puis téléchargez le lot complet sous forme de ZIP de PDF.</p>
+
+  <p style="margin:24px 0"><a class="cta" href="https://certificats.hostpilote.com/fr?src=coldwa-certificates-fr" style="display:inline-block;background:#2563eb;color:#fff;font-weight:700;padding:14px 26px;border-radius:10px;text-decoration:none">Essayer gratuitement : 3 certificats filigranés, sans compte</a></p>
+
+  <h2>Comment ça marche</h2>
+  <ol>
+    <li><strong>Préparez un CSV</strong> avec une ligne par certificat. La première colonne est le nom complet ; chaque colonne supplémentaire (intitulé de l’événement, date, heures) est imprimée sur le certificat. UTF-8, séparateur virgule ou point-virgule.</li>
+    <li><strong>Choisissez un modèle</strong> et voyez un aperçu de 3 certificats portant un filigrane, pour valider la mise en page avant tout paiement.</li>
+    <li><strong>Payez une fois et téléchargez</strong> le ZIP contenant tous les PDF propres, ou prenez l’abonnement mensuel si vous délivrez des certificats régulièrement.</li>
+  </ol>
+
+  <h2>Tarifs, forfaitaires et publiés</h2>
+  <table>
+    <thead><tr><th>Offre</th><th>Prix</th><th>Ce que vous recevez</th></tr></thead>
+    <tbody>
+      <tr><td>Aperçu</td><td>Gratuit</td><td>3 PDF filigranés, sans compte, rien à installer</td></tr>
+      <tr><td>Lot</td><td>19 EUR, paiement unique</td><td>Un ZIP de 200 certificats PDF propres maximum</td></tr>
+      <tr><td>Illimité</td><td>19 EUR / mois</td><td>Lots illimités, résiliable à tout moment</td></tr>
+    </tbody>
+  </table>
+  <p style="margin:24px 0"><a class="cta" href="https://certificats.hostpilote.com/fr?src=coldwa-certificates-fr" style="display:inline-block;background:#2563eb;color:#fff;font-weight:700;padding:14px 26px;border-radius:10px;text-decoration:none">Ouvrir le générateur de certificats</a></p>
+
+  <h2>Les questions que l’on se pose avant un lot</h2>
+  <details><summary>Que mettre exactement dans le CSV ?</summary><p>Une ligne par participant. La colonne 1 est le nom tel qu’il doit figurer sur le certificat ; chaque colonne suivante devient une ligne du certificat (titre de l’événement, date, nombre d’heures). Enregistrez en UTF-8 avec virgules ou points-virgules ; une première ligne d’en-tête est ignorée.</p></details>
+  <details><summary>Les certificats gratuits sont-ils filigranés ?</summary><p>Oui, les 3 PDF d’aperçu portent un filigrane en diagonale pour juger la mise en page. Seuls les lots payés contiennent des PDF propres, sans filigrane.</p></details>
+  <details><summary>Faut-il un compte pour essayer ?</summary><p>Non. L’aperçu de 3 certificats fonctionne sans aucune inscription. Le paiement n’intervient que lors de la commande d’un lot, via un paiement sécurisé Stripe.</p></details>
+  <details><summary>Combien de certificats peut-on générer d’un coup ?</summary><p>Jusqu’à 200 par lot avec l’offre à paiement unique. Si vous organisez des sessions chaque semaine, l’abonnement à 19 EUR/mois supprime la limite.</p></details>
+
+  <p class="meta">Le générateur tourne sur <a href="https://certificats.hostpilote.com/fr?src=coldwa-certificates-fr">certificats.hostpilote.com</a>, un service édité par le même éditeur que ce site. Les prix affichés sont ceux facturés à la commande ; mentions légales et conditions de vente figurent sur ce site.</p>
+  </div>
+</Base>

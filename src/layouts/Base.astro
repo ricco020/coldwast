@@ -56,14 +56,14 @@ const cats = [
 const cur = path;
 // Pied de page : les 3 outils gratuits lies depuis toutes les pages (l accueil n en liait qu un).
 const TOOL_NAMES = {
-  en: ['systemd service file generator', 'Cron expression explainer', 'Regex tester'],
-  fr: ['Générateur de fichier service systemd', "Décodeur d'expression cron", 'Testeur regex'],
-  es: ['Generador de archivos de servicio systemd', 'Explicador de expresiones cron', 'Probador de regex'],
-  de: ['systemd Service-Datei Generator', 'Cron-Ausdruck erklärt', 'Regex-Tester'],
-  it: ['Generatore di file di servizio systemd', 'Spiegatore di espressioni cron', 'Tester regex'],
-  pt: ['Gerador de ficheiros de serviço systemd', 'Explicador de expressões cron', 'Testador de regex'],
+  en: ['systemd service file generator', 'Cron expression explainer', 'Regex tester', 'Bulk certificate generator'],
+  fr: ['Générateur de fichier service systemd', "Décodeur d'expression cron", 'Testeur regex', 'Générateur de certificats en masse'],
+  es: ['Generador de archivos de servicio systemd', 'Explicador de expresiones cron', 'Probador de regex', 'Generador de certificados masivos'],
+  de: ['systemd Service-Datei Generator', 'Cron-Ausdruck erklärt', 'Regex-Tester', 'Massen-Zertifikat-Generator'],
+  it: ['Generatore di file di servizio systemd', 'Spiegatore di espressioni cron', 'Tester regex', 'Generatore di certificati in massa'],
+  pt: ['Gerador de ficheiros de serviço systemd', 'Explicador de expressões cron', 'Testador de regex', 'Gerador de certificados em massa'],
 };
-const footTools = ['/systemd-service-generator.html', '/cron-expression.html', '/regex-tester.html']
+const footTools = ['/systemd-service-generator.html', '/cron-expression.html', '/regex-tester.html', '/certificates.html']
   .map((h, i) => ({ h, l: (TOOL_NAMES[lang] || TOOL_NAMES.en)[i] }));
 // Root-relative path stripped of any /fr or /es prefix → used for the language
 // switcher and hreflang alternates.
