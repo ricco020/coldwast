@@ -5,12 +5,12 @@ const title = 'GHC, the Glasgow Haskell Compiler: a practical 2026 guide';
 const description = 'GHC is the standard Haskell compiler. What it is, installing it with GHCup, using GHCi, the flags that matter (-O2, -Wall, -threaded, -j), and how it fits with Cabal and Stack in 2026.';
 ---
 <Base title={title} description={description} path={path} type="article"
-  image="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200&q=80&auto=format&fit=crop" datePublished="2026-06-14" dateModified="2026-06-14">
+  image="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200&q=80&auto=format&fit=crop" datePublished="2026-06-14" dateModified="2026-12-22">
   <div class="reading">
   <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/e">Guides</a><span>/</span>GHC compiler</nav>
   <p class="kicker">Haskell · compiler · toolchain</p>
   <h1>GHC, the Glasgow Haskell Compiler: a practical 2026 guide</h1>
-  <div class="artmeta"><span>By Coldwast</span><span>Updated Jun 14, 2026</span><span>7 min read</span><span class="tag">#haskell</span><span class="tag">#ghc</span><span class="tag">#compiler</span></div>
+  <div class="artmeta"><span>By Coldwast</span><span>Updated Dec 22, 2026</span><span>7 min read</span><span class="tag">#haskell</span><span class="tag">#ghc</span><span class="tag">#compiler</span></div>
   <nav class="toc" id="toc"></nav>
   <figure>
     <img class="hero" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200&q=80&auto=format&fit=crop" alt="Source code on a screen" width="1200" height="420" loading="eager" />
@@ -47,6 +47,22 @@ ghc --version</code></pre>
     <li><strong><code>-rtsopts +RTS -N</code></strong> - let the program use multiple cores at runtime.</li>
   </ul>
   <p>Compile directly with <code>ghc -O2 Main.hs</code>, but for anything beyond a single file you will drive GHC through a build tool.</p>
+
+  <h2>How much server you need to build with GHC</h2>
+  <p>GHC is memory-hungry. Compiling a project with heavy dependencies (<code>lens</code>, <code>pandoc</code>, <code>aeson</code> with many instances) can use more than 2 GB of RAM for a single module, and <code>-j</code> runs several module compilations at once, so peak memory grows with the number of parallel jobs. On a small VPS the symptom is a build killed by the kernel OOM killer, not a clean GHC error. Rule of thumb: 2 GB for small projects and scripts, 4 GB for a typical web service, 8 GB if you build with <code>-j4</code> or compile large dependency trees from scratch.</p>
+  <div class="affbox" id="ghc-vps">
+  <table>
+    <thead><tr><th>Need</th><th>DigitalOcean Droplet</th><th>Contabo Cloud VPS</th></tr></thead>
+    <tbody>
+      <tr><td>Short CI or test builds</td><td>Billed per second (60 s minimum), destroy the box after the build</td><td>Monthly term, better for a box that stays up</td></tr>
+      <tr><td>Small project, GHCi on a server</td><td>Basic 2 GB, $12/month list price</td><td>Entry plan already has 8 GB</td></tr>
+      <tr><td>Parallel builds (<code>-j4</code>), big dependency trees</td><td>Basic 4 GB at $24/month, or 8 GB</td><td>8 GB entry plan, the most RAM per dollar</td></tr>
+      <tr><td>Managed extras</td><td>Managed Kubernetes, databases, App Platform</td><td>Plain VPS, you run everything yourself</td></tr>
+    </tbody>
+  </table>
+  <p><a class="go" href="/go/cloud.html?src=ghc-table" rel="sponsored nofollow noopener" target="_blank">See DigitalOcean Droplets →</a> <a class="go2" style="margin-left:12px;font-weight:700" href="/go/vps.html?src=ghc-table" rel="sponsored nofollow noopener" target="_blank">See Contabo Cloud VPS</a></p>
+  <p class="disc">Affiliate links: we may earn a commission at no cost to you. DigitalOcean prices checked on its pricing page on 22 December 2026 (US list price, before tax), Contabo prices vary by region and are shown at checkout.</p>
+  </div>
 
   <h2>How GHC fits with Cabal and Stack</h2>
   <p>You rarely call <code>ghc</code> by hand on a project. <strong>Cabal</strong> and <strong>Stack</strong> resolve dependencies and invoke GHC with the correct flags and package database for you - see the build-model background in <a href="/e/blog/2017-09-09-Cabal-2-0.html">Cabal 2.0</a> and the isolation history in <a href="/e/blog/2013-08-20-Cabal-sandbox.html">Cabal sandboxes</a>. The Haskell Language Server also runs GHC behind the scenes to give your editor types and diagnostics - see our <a href="/e/blog/2026-06-14-haskell-language-server.html">HLS guide</a>.</p>

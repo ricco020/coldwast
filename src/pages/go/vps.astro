@@ -1,0 +1,19 @@
+---
+// Affiliate redirect (cloak). Contabo via CJ (lien deja utilise en dur dans les encarts,
+// verifie 22/12/2026 : 302 vers cj.dotomi.com puis contabo.com). Passe par /go/ pour que
+// le log Caddy compte les clics par page (Referer + ?src=).
+const DEST = 'https://www.tkqlhce.com/click-101807052-12454592?sid=coldwa-go-vps';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta http-equiv="refresh" content={`0; url=${DEST}`} />
+  <title>Redirecting…</title>
+</head>
+<body>
+  <p>Redirecting to Contabo… <a href={DEST} rel="sponsored nofollow noopener">Continue →</a></p>
+  <script is:inline define:vars={{ DEST }}>location.replace(DEST);</script>
+</body>
+</html>
