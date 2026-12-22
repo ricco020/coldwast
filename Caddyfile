@@ -15,6 +15,15 @@
 	@h1 path /e/rss.xml
 	header @h1 Content-Type "application/rss+xml; charset=utf-8"
 
+	# Log de clics affilies (consigne direction 22/12) : seules les requetes /go/ sont journalisees
+	# sur stdout (Railway logs), avec Referer (page source) et ?src= ; JSON une ligne par clic.
+	log {
+		output stdout
+		format json
+	}
+	@notgo not path /go/*
+	log_skip @notgo
+
 	route {
 		# Alias Railway (*.up.railway.app) : servait le site entier en 200, doublon public
 		# du domaine. Ticket RAILWAY|ALIAS du controle post-push, 23/10.
