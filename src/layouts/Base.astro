@@ -11,7 +11,7 @@ const {
 import { guides, categories, guideTitle, catLabel } from '../data/guides.js';
 import { hasTx } from '../data/i18n-articles.js';
 import { ui, localized, LOCALES } from '../i18n/ui.js';
-import { ctaAngle, contaboAlt } from '../data/cta-angle.js';
+import { ctaAngle, contaboAlt, CONTABO_MAIN } from '../data/cta-angle.js';
 import ShareButtons from '../components/ShareButtons.astro';
 const t = ui[lang] || ui.en;
 const SITE = 'https://coldwa.st';
@@ -131,10 +131,10 @@ const alts = [
         return seg && /^[a-z]{2}$/i.test(seg) ? seg.toLowerCase() : '';
       }
       document.addEventListener('click', function (e) {
-        var link = e.target && e.target.closest ? e.target.closest('a[href*="/go/"]') : null;
+        var link = e.target && e.target.closest ? e.target.closest('a[href*="/go/"],a[href*="tkqlhce.com/click-"]') : null;
         if (!link) return;
-        var slug = (link.getAttribute('href') || '').split('/go/')[1] || '';
-        slug = slug.split(/[?#]/)[0].replace(/\/$/, '');
+        var href = link.getAttribute('href') || '';
+        var slug = href.indexOf('/go/') > -1 ? (href.split('/go/')[1] || '').split(/[?#]/)[0].replace(/\/$/, '') : 'contabo-' + ((href.split('sid=')[1] || '').split('&')[0]);
         if (!slug) return;
         var path = window.location.pathname;
         var params = {
@@ -475,10 +475,16 @@ const alts = [
             <nav class="toc2" id="toc2" aria-label="On this page"></nav>
             <div class="affmini">
               <span class="tag">{t.reco}</span>
-              <h4 class="amh">{cta.h}</h4>
-              <p>{cta.p}</p>
-              <a class="go" href="/go/cloud.html" rel="sponsored nofollow noopener" target="_blank">{t.aff_cta}</a>
-              {ctaAlt && <p class="altvps">{ctaAlt.pre} <a href={ctaAlt.url} rel="sponsored nofollow noopener" target="_blank">{ctaAlt.link}</a>{ctaAlt.post}</p>}
+              {ctaAlt ? (<>
+                <h4 class="amh">{(CONTABO_MAIN[lang] || CONTABO_MAIN.en).h}</h4>
+                <p>{(CONTABO_MAIN[lang] || CONTABO_MAIN.en).p}</p>
+                <a class="go" href={ctaAlt.url} rel="sponsored nofollow noopener" target="_blank">{(CONTABO_MAIN[lang] || CONTABO_MAIN.en).b}</a>
+                <p class="altvps" style="margin:8px 0 0;font-size:14px;"><a href="/go/cloud.html" rel="sponsored nofollow noopener" target="_blank">{(CONTABO_MAIN[lang] || CONTABO_MAIN.en).alt}</a></p>
+              </>) : (<>
+                <h4 class="amh">{cta.h}</h4>
+                <p>{cta.p}</p>
+                <a class="go" href="/go/cloud.html" rel="sponsored nofollow noopener" target="_blank">{t.aff_cta}</a>
+              </>)}
               <p class="disc">{t.aff_disc}</p>
             </div>
             <div class="sidebox relmini">

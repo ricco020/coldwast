@@ -1,5 +1,7 @@
 ---
 import { guides } from '../data/guides.js';
+import { contaboHome } from '../data/cta-angle.js';
+const ch = contaboHome('en');
 // Source de vérité unique = data/guides.js (évite la dérive : articles.js restait périmé,
 // 7 guides récents manquaient de la home/archive → URLs non découvertes par Google).
 const articles = guides;
@@ -80,9 +82,10 @@ function catAvatar(cats=''){
     <aside class="side">
       <div class="affbox">
         <span class="tag">Recommended</span>
-        <h3>Deploy your project</h3>
-        <p>Building, running an API or hosting an app wants a real Linux box. DigitalOcean offers VPS and cloud servers for it.</p>
-        <a class="go" href="/go/cloud.html" rel="sponsored nofollow noopener" target="_blank">See DigitalOcean cloud →</a>
+        <h3>{ch.h}</h3>
+        <p>{ch.p}</p>
+        <a class="go" href={ch.url} rel="sponsored nofollow noopener" target="_blank">{ch.b}</a>
+        <p class="altvps" style="margin:8px 0 0;font-size:14px;"><a href="/go/cloud.html" rel="sponsored nofollow noopener" target="_blank">{ch.alt}</a></p>
         <p class="disc">Affiliate link - supports these free guides.</p>
       </div>
       <div class="sidecard starthere">

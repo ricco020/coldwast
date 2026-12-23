@@ -104,6 +104,21 @@ const CONTABO_TXT = {
   it: ["Un'altra opzione:", 'Cloud VPS di Contabo', ', accesso root e IPv4 pubblico dedicato (link di affiliazione).'],
   pt: ['Outra opção:', 'Cloud VPS da Contabo', ', acesso root e IPv4 pública própria (link de afiliado).'],
 };
+// 23/12 (audit affiliation #29) : Contabo passe en bouton principal la ou contaboAlt s applique et sur les accueils.
+// Ventes depuis le 01/10 : Contabo 14 (vpnsmith), DigitalOcean 0 (165 clics en 90 j au 20/10). DigitalOcean reste en lien secondaire.
+export const CONTABO_MAIN = {
+  en: { h: 'Get your own Linux server', p: 'Contabo Cloud VPS: a Linux server with root access and its own public IPv4.', b: 'See Contabo Cloud VPS →', alt: 'Or see DigitalOcean cloud' },
+  fr: { h: 'Votre propre serveur Linux', p: 'Cloud VPS Contabo : un serveur Linux avec accès root et IPv4 publique dédiée.', b: 'Voir le Cloud VPS Contabo →', alt: 'Ou voir le cloud DigitalOcean' },
+  es: { h: 'Tu propio servidor Linux', p: 'Cloud VPS de Contabo: un servidor Linux con acceso root e IPv4 pública propia.', b: 'Ver el Cloud VPS de Contabo →', alt: 'O ver la nube de DigitalOcean' },
+  de: { h: 'Ihr eigener Linux-Server', p: 'Contabo Cloud VPS: ein Linux-Server mit Root-Zugriff und eigener öffentlicher IPv4.', b: 'Contabo Cloud VPS ansehen →', alt: 'Oder DigitalOcean Cloud ansehen' },
+  it: { h: 'Il tuo server Linux', p: 'Cloud VPS di Contabo: un server Linux con accesso root e IPv4 pubblico dedicato.', b: 'Scopri il Cloud VPS di Contabo →', alt: 'Oppure scopri il cloud DigitalOcean' },
+  pt: { h: 'O seu próprio servidor Linux', p: 'Cloud VPS da Contabo: um servidor Linux com acesso root e IPv4 pública própria.', b: 'Ver o Cloud VPS da Contabo →', alt: 'Ou ver a cloud DigitalOcean' },
+};
+export function contaboHome(lang) {
+  const l = CONTABO_MAIN[lang] ? lang : 'en';
+  const aid = (l !== 'en' && CONTABO_AID[l]) || contaboEnAid();
+  return { ...CONTABO_MAIN[l], url: `https://www.tkqlhce.com/click-101807052-${aid}?sid=coldwa-${l}-home` };
+}
 export function contaboAlt(lang, cta, page = '') {
   if (!cta || !['server', 'containers', 'haskell', 'devops', 'api', 'database'].includes(cta.key)) return null;
   // Faux positifs des regles d angle (« Hangs Your Server », « container queries » CSS, serverless = pas de VPS).

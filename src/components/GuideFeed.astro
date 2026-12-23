@@ -5,11 +5,12 @@
 import { guides, categories, guideTitle, guideDek, guideHref, catLabel, guideRead, guideCats } from '../data/guides.js';
 import { ui, localized } from '../i18n/ui.js';
 import { hasTx } from '../data/i18n-articles.js';
-import { ctaAngle } from '../data/cta-angle.js';
+import { ctaAngle, contaboHome } from '../data/cta-angle.js';
 
 interface Props { lang: 'fr' | 'es' | 'de' | 'it' | 'pt'; page?: number; pageSize?: number; }
 const { lang, page = 1, pageSize = 12 } = Astro.props as Props;
 const t = ui[lang];
+const ch = contaboHome(lang);
 const homeCta = ctaAngle(lang, 'default'); // home = angle généraliste (pas Haskell)
 
 const stories = guides.filter((g) => hasTx(g.href, lang));
@@ -155,9 +156,10 @@ function catAvatar(cats=''){
     <aside class="side">
       <div class="affbox">
         <span class="tag">{t.reco}</span>
-        <h3>{homeCta.h}</h3>
-        <p>{homeCta.p}</p>
-        <a class="go" href="/go/cloud.html" rel="sponsored nofollow noopener" target="_blank">{t.aff_cta}</a>
+        <h3>{ch.h}</h3>
+        <p>{ch.p}</p>
+        <a class="go" href={ch.url} rel="sponsored nofollow noopener" target="_blank">{ch.b}</a>
+        <p class="altvps" style="margin:8px 0 0;font-size:14px;"><a href="/go/cloud.html" rel="sponsored nofollow noopener" target="_blank">{ch.alt}</a></p>
         <p class="disc">{t.aff_disc}</p>
       </div>
       <div class="sidecard starthere">
