@@ -22,7 +22,7 @@
 		format json
 	}
 	@notgo not path /go/*
-	log_skip @notgo
+	skip_log @notgo
 
 	route {
 		# Alias Railway (*.up.railway.app) : servait le site entier en 200, doublon public
