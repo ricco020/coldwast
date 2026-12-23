@@ -1,0 +1,78 @@
+---
+import Base from '../../../layouts/Base.astro';
+const path = '/e/blog/2026-12-23-vps-price-hikes-2026-8gb-server.html';
+const title = 'VPS Price Hikes in 2026: What an 8 GB Server Costs Now (Hetzner, Contabo, OVH)';
+const description = 'Hetzner raised cloud prices twice in 2026, OVHcloud once, and Contabo moved Cloud VPS 4 from €4.40 to €5.76 on 9 December. The 4 vCPU / 8 GB size compared over 24 months, with the date each price was read.';
+const hero = 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80&auto=format&fit=crop';
+const body = 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=1000&q=80&auto=format&fit=crop';
+---
+<Base title={title} description={description} path={path} type="article" image={hero} datePublished="2026-12-23">
+  <div class="reading">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/e">Guides</a><span>/</span>VPS price hikes 2026</nav>
+  <p class="kicker">Hosting · servers · costs</p>
+  <h1>VPS price hikes in 2026: what an 8 GB server costs now</h1>
+  <div class="artmeta"><span>By Coldwast</span><span>Updated Dec 23, 2026</span><span>6 min read</span><span class="tag">#vps</span></div>
+  <nav class="toc" id="toc"></nav>
+  <figure>
+    <img class="hero" src={hero} alt="Two server cabinets with mesh doors in a dark room, bundles of orange and teal network cables looping in front of rows of small green status lights" loading="eager" />
+    <figcaption>Cabling inside a data-centre rack: the memory and hardware cost behind it is what hosts point to when they raise prices.</figcaption>
+  </figure>
+
+  <p><strong>If you rent a server to build code, run Docker or host a side project, the 4 vCPU / 8 GB plan got more expensive this year at almost every provider.</strong> Hetzner adjusted prices on 1 April and again on 15 June 2026, OVHcloud raised VPS prices from 1 April, and Contabo moved its Cloud VPS 4 from €4.40 to €5.76 a month on 9 December. The sizes below are the ones developers actually buy, priced over 24 months so a promo does not hide the real cost.</p>
+
+  <h2>The 8 GB size, priced the same way</h2>
+  <p>Monthly prices excl. VAT, as displayed on each provider's page on the date shown. The 24-month column is plain multiplication of the monthly price (not an offer from the host), and the OVH figure assumes the commitment its "from" price requires.</p>
+  <table>
+    <thead><tr><th>Plan (4 vCPU / 8 GB)</th><th>Per month</th><th>x 24 months</th><th>Read on</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Contabo Cloud VPS 4</strong> (100 GB SSD)</td><td>€5.76 for the first 24 months, list €6.40</td><td>€138.24</td><td>9 Dec 2026</td></tr>
+      <tr><td>OVH VPS-2 (75 GB NVMe)</td><td>from €7.21 (commitment)</td><td>€173.04</td><td>21 Nov 2026</td></tr>
+      <tr><td>Hetzner CX33 (80 GB NVMe)</td><td>€8.99 incl. IPv4, marked not available</td><td>€215.76</td><td>18 Nov 2026</td></tr>
+      <tr><td>Vultr vc2-4c-8gb (160 GB)</td><td>$40</td><td>$960</td><td>18 Nov 2026</td></tr>
+      <tr><td>DigitalOcean Basic (160 GiB)</td><td>$48</td><td>$1,152</td><td>18 Nov 2026</td></tr>
+    </tbody>
+  </table>
+  <p>On these readings the gap between the cheapest and the most expensive European option is about €77 over two years for the same RAM and core count. For a box that builds code every day, that difference is the whole reason to compare.</p>
+
+  <h2>What actually changed, by provider</h2>
+  <ul>
+    <li><strong>Hetzner.</strong> Per its price adjustment notice of 15 June 2026, the CX33 went from €6.49 to €8.49 (+31 %), plus €0.50 for the primary IPv4. The notice applies the new prices to new orders and rescales, so a server created before 15 June and left alone keeps its old price. On 18 November the whole CX line was marked not available for new orders.</li>
+    <li><strong>OVHcloud.</strong> Announced on 2 March 2026 for 1 April, applied at the end of each customer's current contract. Independent analysis puts VPS increases at roughly +44 to +48 %.</li>
+    <li><strong>Contabo.</strong> Cloud VPS 4 was €4.40 for 24 months (list €5.50) on 18 November and 8 December, and €5.76 (list €6.40) on 9 December: +31 % on the promo price, +16 % on the list price. Contabo had announced price adjustments on 7 December. We could not confirm from Contabo's own pages whether the displayed amount is before or after VAT, so check the selector at checkout.</li>
+  </ul>
+
+  <figure>
+    <img src={body} alt="A black tower PC with a glass side panel standing in a dark room, several fans lit pale blue and the motherboard and cooler visible inside" loading="lazy" />
+    <figcaption>The alternative to renting: a machine of your own. It avoids the monthly bill but not the memory prices behind it.</figcaption>
+  </figure>
+
+  <h2>What 8 GB lets you run</h2>
+  <p>RAM, not core count, is what runs out first on a small server, which is why price per GB is the fairest comparison. These are workloads where 4 GB is tight and 8 GB is comfortable:</p>
+  <ul>
+    <li><strong>Compiling large projects.</strong> GHC with heavy dependencies can use several GB for a single module, and parallel builds multiply that (see our <a href="/e/blog/2026-06-14-ghc-compiler-guide.html">GHC compiler guide</a>).</li>
+    <li><strong>Docker with a database.</strong> An app, Postgres and a reverse proxy in containers fit in 4 GB until you add a build step or a queue.</li>
+    <li><strong>A self-hosted CI runner.</strong> One job at a time fits in 4 GB, two parallel jobs generally do not.</li>
+  </ul>
+  <p>If your workload is lighter than this, a 4 GB plan is enough and the monthly figures drop. Contabo has no 4 GB plan in its Cloud VPS line, so the 8 GB plan is its entry point.</p>
+
+  <h2>How to avoid paying the hike twice</h2>
+  <ol>
+    <li>Do not rescale an old Hetzner server just to add RAM: on the notice's terms a rescale moves it to the new price list.</li>
+    <li>Compare the 24-month total, not the first-month price, and read the renewal price before you pay.</li>
+    <li>Take the smallest size that fits the workload with headroom. A 4 GB server that swaps costs more in time than the extra 4 GB costs in money.</li>
+  </ol>
+
+  <div class="affbox" id="hike-vps">
+    <p><strong>Cheapest 8 GB plan in this comparison:</strong> Contabo Cloud VPS 4, €5.76 a month for the first 24 months on our reading of 9 December. Contabo prices vary by region and are shown at checkout.</p>
+    <p><a class="go" href="/go/vps.html?src=hike-table" rel="sponsored nofollow noopener" target="_blank">See Contabo Cloud VPS →</a></p>
+    <p class="disc">Affiliate link: we may earn a commission at no cost to you. Prices are those displayed by each provider on the dates shown, excl. VAT, and can change without notice.</p>
+  </div>
+
+  <h2>FAQ</h2>
+  <p><strong>Did Hetzner raise prices in 2026?</strong> Yes, twice: from 1 April (new orders and existing products) and from 15 June (new orders and rescales), per its own notices.</p>
+  <p><strong>Is Contabo still the cheapest 8 GB VPS?</strong> On the five providers we read, yes: €5.76 a month for 24 months against €7.21 at OVH and €8.99 at Hetzner, all excl. VAT.</p>
+  <p><strong>Do existing servers pay the new prices?</strong> At Hetzner, only if rescaled. At OVH, when the current contract ends.</p>
+
+  <div class="note">Independent, community-maintained guide. <strong>coldwa.st</strong> is a programming-resources site. Figures come from provider pages and notices read on the dates given.</div>
+  </div>
+</Base>
