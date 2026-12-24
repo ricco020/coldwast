@@ -71,7 +71,21 @@ cabal run</code></pre>
   <pre><code>{`curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | BOOTSTRAP_HASKELL_NONINTERACTIVE=1 BOOTSTRAP_HASKELL_MINIMAL=1 sh`}</code></pre>
   <p>Installieren Sie danach genau die Versionen, die das Projekt festlegt, damit der Server mit demselben Compiler baut wie Ihr Rechner: <code>~/.ghcup/bin/ghcup install ghc --set 9.10.1</code> und <code>~/.ghcup/bin/ghcup install cabal recommended</code>. Als normaler Benutzer ausführen, nicht als root, wie GHCup es verlangt. Unter Debian 13 weicht die Paketliste leicht ab (<code>libffi8</code>, <code>libncurses6</code>, <code>libtinfo6</code>, <code>pkg-config</code>): übernehmen Sie sie von derselben Anforderungsseite.</p>
 
-  <h2>Unter Windows: der Installationsbefehl und die häufigen Fehler</h2>
+    <div class="affbox" id="ghcup-vps">
+  <p><strong>Den Server wählen.</strong> GHCup und GHC zu installieren ist leicht, das Kompilieren nicht. GHC kann bei großen Abhängigkeitsbäumen für ein einzelnes Modul mehr als 2 GB RAM brauchen, und auf einem kleinen VPS zeigt sich das als Build, den der OOM-Killer beendet, nicht als Compilerfehler (Details in <a href="/de/e/blog/2026-06-14-ghc-compiler-guide.html">wie viel Server man zum Bauen mit GHC braucht</a>).</p>
+  <table>
+    <thead><tr><th>Einsatz</th><th>DigitalOcean Droplet</th><th>Contabo Cloud VPS</th></tr></thead>
+    <tbody>
+      <tr><td>Wegwerf-CI-Runner</td><td>Sekundengenau abgerechnet (mindestens 60 s), nach dem Build löschen</td><td>Monatliche Laufzeit, für eine Maschine, die läuft</td></tr>
+      <tr><td>Haskell-Webdienst oder GHCi auf dem Server</td><td>Basic 2 GB, 12 $/Monat Listenpreis</td><td>Der Einstiegstarif hat schon 8 GB</td></tr>
+      <tr><td>Parallele Builds (<code>-j4</code>)</td><td>Basic 4 GB für 24 $/Monat, oder 8 GB</td><td>Einstiegstarif mit 8 GB, am meisten RAM pro Euro</td></tr>
+    </tbody>
+  </table>
+  <p><a class="go" href="/go/vps.html?src=ghcup-server-de" rel="sponsored nofollow noopener" target="_blank">Contabo Cloud VPS ansehen →</a> <a class="go2" style="margin-left:12px;font-weight:700" href="/go/cloud.html?src=ghcup-server-de" rel="sponsored nofollow noopener" target="_blank">DigitalOcean Droplets ansehen</a></p>
+  <p class="disc">Affiliate-Links: Wir erhalten eventuell eine Provision, ohne Mehrkosten für Sie. DigitalOcean-Preise am 22. Dezember 2026 auf der Preisseite geprüft (US-Listenpreis, ohne Steuern), Contabo-Preise hängen von der Region ab und werden beim Bestellen angezeigt.</p>
+  </div>
+
+<h2>Unter Windows: der Installationsbefehl und die häufigen Fehler</h2>
   <p>Füge das in ein normales PowerShell-Fenster ein, <strong>nicht</strong> als Administrator: laut GHCup-Doku "should be run as non-root/non-admin user". Das ist der Befehl von haskell.org/ghcup (geprüft am 19. November 2026):</p>
   <pre><code>{`Set-ExecutionPolicy Bypass -Scope Process -Force;[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; try { & ([ScriptBlock]::Create((Invoke-WebRequest https://www.haskell.org/ghcup/sh/bootstrap-haskell.ps1 -UseBasicParsing))) -Interactive -DisableCurl } catch { Write-Error $_ }`}</code></pre>
   <ul>
