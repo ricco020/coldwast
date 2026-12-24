@@ -29,7 +29,7 @@ function catAvatar(cats=''){
   return AV.lambda;
 }
 ---
-<Base title={`${c.label} - Coldwast guides`} description={`All Coldwast guides on ${c.label}. Original, regularly-updated programming references.`} path={`/e/c/${c.slug}.html`}>
+<Base title={c.slug === 'cabal' ? 'cabal build: Commands, cabal.project and Output Paths - Coldwast' : `${c.label} - Coldwast guides`} description={c.slug === 'cabal' ? 'What cabal build does, where dist-newstyle and the store live on Linux, the cabal.project file, and the flags you use every day, plus every Coldwast Cabal guide.' : `All Coldwast guides on ${c.label}. Original, regularly-updated programming references.`} path={`/e/c/${c.slug}.html`}>
   <div class="wrap">
     <div class="cathead">
       <p class="k">Category</p>
@@ -39,6 +39,34 @@ function catAvatar(cats=''){
       </div>
       <p class="count"><b>{stories.length}</b> <span class="lbl">{stories.length === 1 ? 'guide' : 'guides'}</span></p>
     </div>
+    {c.slug === 'cabal' && (
+      <section class="cbref" aria-labelledby="cbref-h">
+        <h2 id="cbref-h">cabal build in one screen</h2>
+        <p><code>cabal build</code> compiles the package in the current directory, or every package listed in <code>cabal.project</code> when that file exists. Since cabal-install 3.0 it is the Nix-style build (formerly <code>v2-build</code>): dependencies are built once into a shared store and reused across projects.</p>
+        <table>
+          <thead><tr><th>You want to</th><th>Command</th></tr></thead>
+          <tbody>
+            <tr><td>Build every package of the project</td><td><code>cabal build all</code></td></tr>
+            <tr><td>Build one executable or test suite</td><td><code>cabal build exe:myapp</code>, <code>cabal build test:spec</code></td></tr>
+            <tr><td>Build only the dependencies (Docker layer, CI cache)</td><td><code>cabal build --only-dependencies</code></td></tr>
+            <tr><td>Find the compiled binary</td><td><code>cabal list-bin myapp</code></td></tr>
+            <tr><td>Refresh the package index first</td><td><code>cabal update</code></td></tr>
+            <tr><td>Start from a clean build</td><td><code>cabal clean</code> (deletes <code>dist-newstyle/</code>)</td></tr>
+          </tbody>
+        </table>
+        <h3>Where things go on Linux</h3>
+        <ul>
+          <li>Build output: <code>dist-newstyle/</code> next to your project, never commit it.</li>
+          <li>Shared store of built dependencies: <code>~/.local/state/cabal/store</code> on a fresh install (XDG layout, cabal-install 3.10 and later), or <code>~/.cabal/store</code> if an older <code>~/.cabal</code> directory already exists.</li>
+          <li>Install cabal itself with GHCup, which also manages GHC and HLS: <a href="/e/blog/2026-06-14-ghcup-install-haskell.html">GHCup install guide</a>.</li>
+        </ul>
+        <h3>cabal.project in three lines</h3>
+<pre><code>packages: ./core ./server
+with-compiler: ghc-9.6.6
+jobs: $ncpus</code></pre>
+        <p>Choosing between Cabal and Stack for a new project: <a href="/e/blog/2026-06-14-stack-vs-cabal-haskell.html">Stack vs Cabal compared</a>. Builds killed by the OOM killer on a small server: GHC needs RAM, see <a href="/e/blog/2026-06-14-ghc-compiler-guide.html">how much memory GHC wants</a>.</p>
+      </section>
+    )}
     <div class="layout" style="grid-template-columns:1fr">
       <div class="main">
         {stories.map((s) => (
@@ -57,3 +85,12 @@ function catAvatar(cats=''){
     </div>
   </div>
 </Base>
+<style>
+  .cbref { max-width:860px; margin:10px 0 26px; padding:22px 24px; border:2px solid var(--ink, #222); border-radius:14px; background:rgba(196,106,18,.06); }
+  .cbref h2 { font-size:26px; margin:0 0 10px; }
+  .cbref h3 { font-size:19px; margin:18px 0 8px; }
+  .cbref table { width:100%; border-collapse:collapse; font-size:15px; margin:10px 0; }
+  .cbref th, .cbref td { text-align:left; padding:7px 8px; border-bottom:1px solid rgba(0,0,0,.12); vertical-align:top; }
+  .cbref code { overflow-wrap:anywhere; }
+  .cbref pre { overflow-x:auto; padding:12px; background:rgba(0,0,0,.06); border-radius:8px; }
+</style>
