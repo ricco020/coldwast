@@ -1,0 +1,6 @@
+2026-12-25 : brouillon deploy-nodejs-digitalocean retire de src/pages (porte qualite KO) :
+- aucune requete GSC derriere (28 j au 23/12 : 18 lignes, toutes Haskell/CSS)
+- lien direct https://www.digitalocean.com sans commission (utiliser /go/vps ou /go/cloud)
+- un tiret cadratin ("networking—ideal"), etape SSL Certbot annoncee mais absente, User=root
+- rien de plus que le tutoriel officiel DigitalOcean (point 2)
+A reprendre seulement si une requete GSC apparait, avec lien vers /systemd-service-generator.html.

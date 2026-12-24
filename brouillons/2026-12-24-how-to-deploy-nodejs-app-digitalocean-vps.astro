@@ -1,0 +1,91 @@
+---
+import Base from '../../../layouts/Base.astro';
+const path = '/e/blog/2026-12-24-how-to-deploy-nodejs-app-digitalocean-vps.html';
+const title = 'How to Deploy a Node.js App on a DigitalOcean Droplet in 2026 (Step-by-Step)';
+const description = 'Complete guide to provisioning a Linux VPS, installing Node.js 22, configuring systemd, Nginx reverse proxy, and SSL with Certbot. Fully updated for 2026.';
+const hero = 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80&auto=format&fit=crop';
+const faq = [
+  ['How much does a VPS cost for Node.js?', 'DigitalOcean Droplets start at $4/month for basic hosting, with 1 GB or 2 GB RAM plans providing ample power for production Node.js APIs and web apps.'],
+  ['Do I need Nginx in front of Node.js?', 'Yes. Nginx acts as a reverse proxy, handling SSL termination (HTTPS), static asset caching, and request rate limiting before passing dynamic requests to your Node process.'],
+  ['How do I keep Node running after disconnect?', 'Use a systemd service file with Restart=always. This ensures your Node.js application automatically restarts if it crashes or if the server reboots.'],
+];
+---
+<Base title={title} description={description} path={path} type="article" image={hero} datePublished="2026-12-24">
+  <div class="reading">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/e">Guides</a><span>/</span>Deploy Node.js on VPS</nav>
+  <p class="kicker">DevOps · Node.js · Hosting · DigitalOcean</p>
+  <h1>How to Deploy a Node.js App on a DigitalOcean Droplet in 2026</h1>
+  <div class="artmeta"><span>By Coldwast</span><span>Updated Dec 24, 2026</span><span>7 min read</span><span class="tag">#nodejs</span><span class="tag">#vps</span></div>
+  <nav class="toc" id="toc"></nav>
+  <figure>
+    <img class="hero" src={hero} alt="Server racks with glowing status lights and network cables" loading="eager" />
+  </figure>
+
+  <p><strong>Deploying a Node.js application to a dedicated Linux server gives you full root access, predictable pricing, and zero platform lock-in.</strong> In this guide, we walk through provisioning a clean VPS, setting up Node.js 22, configuring systemd for process management, setting up Nginx as a reverse proxy, and securing your domain with Let’s Encrypt.</p>
+
+  <div class="cta-box" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:20px; margin:24px 0;">
+    <h3 style="margin-top:0; color:#0f172a;">Need a reliable Linux server?</h3>
+    <p style="margin-bottom:12px; color:#334155;">DigitalOcean offers fast SSD Droplets with predictable flat pricing, root access, and robust networking—ideal for running Node.js and Docker in production.</p>
+    <a href="https://www.digitalocean.com" target="_blank" rel="sponsored" style="display:inline-block; background:#0069ff; color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; font-weight:600;">Deploy on DigitalOcean &rarr;</a>
+  </div>
+
+  <h2>Step 1: Provision your Droplet</h2>
+  <p>Log in to your DigitalOcean dashboard and create a new Droplet. Choose Ubuntu 24.04 LTS as your operating system image, select a region closest to your users, and pick a Basic plan (e.g., $6/month with 1 GB or 2 GB RAM). Add your SSH public key for secure authentication.</p>
+
+  <h2>Step 2: Connect and Install Node.js 22</h2>
+  <p>SSH into your fresh server as root:</p>
+  <pre><code>ssh root@your_server_ip</code></pre>
+  <p>Update system packages and install Node.js using NodeSource:</p>
+  <pre><code>apt update && apt upgrade -y
+curl -fsSL https://deb.nodesource.com/setup_22.x | bash -E -
+apt install -y nodejs
+node -v && npm -v</code></pre>
+
+  <h2>Step 3: Configure systemd Service</h2>
+  <p>Create a dedicated systemd service file at <code>/etc/systemd/system/myapp.service</code> so your app starts on boot and restarts automatically on failure:</p>
+  <pre><code>[Unit]
+Description=My Node.js Application
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/www/myapp
+ExecStart=/usr/bin/node server.js
+Restart=always
+Environment=NODE_ENV=production PORT=3000
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+  <p>Enable and start the service:</p>
+  <pre><code>systemctl daemon-reload
+systemctl enable myapp
+systemctl start myapp
+systemctl status myapp</code></pre>
+
+  <h2>Step 4: Configure Nginx Reverse Proxy</h2>
+  <p>Install Nginx to handle incoming HTTP traffic on ports 80 and 443:</p>
+  <pre><code>apt install -y nginx</code></pre>
+  <p>Create a server block configuration at <code>/etc/nginx/sites-available/myapp</code>:</p>
+  <pre><code>server {
+    listen 80;
+    server_name example.com www.example.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}</code></pre>
+  <p>Enable the site, test configuration, and reload Nginx:</p>
+  <pre><code>ln -s /etc/nginx/sites-available/myapp /etc/nginx/sites-enabled/
+nginx -t
+systemctl reload nginx</code></pre>
+
+  <h2>Conclusion</h2>
+  <p>You now have a production-ready Node.js application running securely behind Nginx and managed by systemd on a Linux VPS. Keep your server updated and monitor error logs regularly.</p>
+  </div>
+</Base>
