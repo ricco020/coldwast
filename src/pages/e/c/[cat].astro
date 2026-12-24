@@ -65,6 +65,7 @@ function catAvatar(cats=''){
 with-compiler: ghc-9.6.6
 jobs: $ncpus</code></pre>
         <p>Choosing between Cabal and Stack for a new project: <a href="/e/blog/2026-06-14-stack-vs-cabal-haskell.html">Stack vs Cabal compared</a>. Builds killed by the OOM killer on a small server: GHC needs RAM, see <a href="/e/blog/2026-06-14-ghc-compiler-guide.html">how much memory GHC wants</a>.</p>
+        <p class="cbsrv">Running <code>cabal build</code> on a Linux server or CI runner of your own: <a href="/go/vps.html?src=cabal-ref" rel="sponsored nofollow noopener" target="_blank"><strong>See Contabo Cloud VPS &rarr;</strong></a> or <a href="/go/cloud.html?src=cabal-ref" rel="sponsored nofollow noopener" target="_blank">DigitalOcean Droplets</a>. <small>Affiliate links: we may earn a commission at no cost to you.</small></p>
       </section>
     )}
     <div class="layout" style="grid-template-columns:1fr">
@@ -87,6 +88,8 @@ jobs: $ncpus</code></pre>
 </Base>
 <style>
   .cbref { max-width:860px; margin:10px 0 26px; padding:22px 24px; border:2px solid var(--ink, #222); border-radius:14px; background:rgba(196,106,18,.06); }
+  .cbsrv { margin:14px 0 0; padding-top:12px; border-top:1px dashed rgba(0,0,0,.25); }
+  .cbsrv small { display:block; opacity:.7; margin-top:4px; }
   .cbref h2 { font-size:26px; margin:0 0 10px; }
   .cbref h3 { font-size:19px; margin:18px 0 8px; }
   .cbref table { width:100%; border-collapse:collapse; font-size:15px; margin:10px 0; }
