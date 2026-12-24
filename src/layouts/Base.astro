@@ -102,7 +102,7 @@ const alts = [
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
     <meta name="google-site-verification" content="zbK5oTBD3pvfP5FGnXGRdeSEI_DmxGgFYiq4AanaTfQ" />
     <script is:inline>
-      // Analytics loaded by default (anonymize_ip) unless the visitor explicitly declined (see cookie banner).
+      // Analytics loaded ONLY after the visitor clicks Accept (opt-in, cookie banner). No request to googletagmanager before.
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       window.loadAnalytics = function(){
@@ -112,7 +112,7 @@ const alts = [
         document.head.appendChild(s);
         gtag('js', new Date()); gtag('config', 'G-4SQJ15V82L', { anonymize_ip: true });
       };
-      if (localStorage.getItem('cw-consent') !== 'no') window.loadAnalytics();
+      if (localStorage.getItem('cw-consent') === 'yes') window.loadAnalytics();
       // ── Mesure des clics affilies ────────────────────────────────────────────
       // Ajoute le 2026-08-10. Ce site fait 35 sessions sur 30 jours et sert bien
       // des encarts affilies, mais GA4 n'en recevait QUE page_view, session_start,
@@ -132,7 +132,7 @@ const alts = [
       }
       document.addEventListener('click', function (e) {
         var link = e.target && e.target.closest ? e.target.closest('a[href*="/go/"],a[href*="tkqlhce.com/click-"]') : null;
-        if (!link) return;
+        if (!link || !window.__ga_loaded) return;
         var href = link.getAttribute('href') || '';
         var slug = href.indexOf('/go/') > -1 ? (href.split('/go/')[1] || '').split(/[?#]/)[0].replace(/\/$/, '') : 'contabo-' + ((href.split('sid=')[1] || '').split('&')[0]);
         if (!slug) return;
@@ -234,7 +234,7 @@ const alts = [
       .cookiebar a { color:var(--brand); }
       .cookiebar .btns { display:flex; gap:8px; }
       .cookiebar button { font-family:'Baloo 2',sans-serif; font-weight:700; font-size:14px; border-radius:9px; padding:9px 16px; cursor:pointer; border:1px solid var(--border); background:#fff; color:var(--ink-dim); }
-      .cookiebar button.acc { background:var(--bar); color:#fff; border-color:var(--bar); }
+      .cookiebar button.acc { background:#fff; color:var(--ink-dim); border-color:var(--border); }
       .artcta { max-width:760px; margin:10px auto 0; padding:0 22px; }
       .artcta { display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:#fff7ee; border:1px solid #f1ddc2; border-radius:14px; padding:22px 24px; }
       .artcta .tag { background:var(--bar); color:#fff; font-weight:800; font-family:'Baloo 2',sans-serif; font-size:11px; letter-spacing:.5px; text-transform:uppercase; padding:5px 11px; border-radius:999px; }
@@ -512,7 +512,7 @@ const alts = [
         <p style="color:var(--ink);font-weight:700;font-size:17px;margin:0;font-family:'Baloo 2',sans-serif">{t.footer_tag}</p>
         <p style="margin:8px 0 0;max-width:640px">{t.footer_about}</p>
         <p style="margin:16px 0 0"><span style="color:var(--ink);font-weight:700">{t.nav_tools} :</span> {footTools.map((ft, i) => <>{i > 0 && ' · '}<a href={localized(ft.h, lang)}>{ft.l}</a></>)}</p>
-        <p style="margin:10px 0 0">© {year} coldwa.st · <a href={localized('/about.html', lang)}>{t.footer_policy}</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/e/rss.xml">{t.nav_rss}</a></p>
+        <p style="margin:10px 0 0">© {year} coldwa.st · <a href={localized('/about.html', lang)}>{t.footer_policy}</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="#cookies" id="ck-open">Cookies</a> · <a href="/e/rss.xml">{t.nav_rss}</a></p>
       </div>
     </footer>
     <script>
@@ -531,7 +531,7 @@ const alts = [
         } }
     </script>
     <div class="cookiebar" id="cookiebar" hidden>
-      <p>{t.cookie} <a href={localized('/about.html', lang)}>{t.cookie_policy}</a>.</p>
+      <p>{t.cookie} <a href="/privacy.html#cookies">{t.cookie_policy}</a>.</p>
       <div class="btns">
         <button type="button" id="ck-decline">{t.cookie_decline}</button>
         <button type="button" class="acc" id="ck-accept">{t.cookie_accept}</button>
@@ -544,6 +544,8 @@ const alts = [
         document.getElementById('ck-accept').addEventListener('click', function(){
           localStorage.setItem('cw-consent','yes'); bar.hidden = true; if (window.loadAnalytics) window.loadAnalytics();
         });
+        var op = document.getElementById('ck-open');
+        if (op) op.addEventListener('click', function(e){ e.preventDefault(); bar.hidden = false; });
         document.getElementById('ck-decline').addEventListener('click', function(){
           localStorage.setItem('cw-consent','no'); bar.hidden = true;
         });

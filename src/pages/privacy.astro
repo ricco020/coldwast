@@ -12,14 +12,17 @@ import Base from '../layouts/Base.astro';
   <p>Coldwast has no accounts, no registration and no newsletter. You can read every guide without
   giving anything, and there is no user database to leak.</p>
 
-  <h2>Audience measurement, and how to turn it off</h2>
-  <p>The site loads Google Analytics (property <code>G-4SQJ15V82L</code>) with IP anonymisation
-  enabled. Be aware of how the switch works here: analytics is loaded <strong>unless</strong> you
-  have declined it: it is opt-out, not opt-in. Your choice is kept in your browser's local storage
-  under the key <code>cw-consent</code>; declining sets it to <code>no</code> and the analytics
-  script is then never fetched on subsequent visits.</p>
-  <p>Clearing your browser storage resets that choice, which means measurement resumes until you
-  decline again. We would rather say so plainly than let you discover it.</p>
+  <h2 id="cookies">Cookies and audience measurement</h2>
+  <p>Nothing is loaded from Google until you choose. A banner offers <strong>Accept</strong> and
+  <strong>Decline</strong>, with the same weight. Only if you click Accept does your browser fetch
+  Google Analytics (property <code>G-4SQJ15V82L</code>, IP anonymisation on) from Google Ireland
+  Limited, which then sets analytics cookies (<code>_ga</code> and <code>_ga_*</code>) and records
+  page-level statistics: which page was viewed, roughly where from, which device class. Not who you
+  are. If you decline, or ignore the banner, no request is sent to Google and no cookie is set.</p>
+  <p>Your choice is kept in your browser's local storage under the key <code>cw-consent</code>
+  (<code>yes</code> or <code>no</code>). You can change your mind at any time with the
+  <strong>Cookies</strong> link in the footer, which reopens the banner. Clearing your browser
+  storage also resets the choice, and the banner returns.</p>
 
   <h2>Affiliate links</h2>
   <p>Some guides contain affiliate links to hosting, tools or learning resources. If you follow one
