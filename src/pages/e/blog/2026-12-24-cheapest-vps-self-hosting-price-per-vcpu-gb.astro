@@ -1,0 +1,69 @@
+---
+import Base from '../../../layouts/Base.astro';
+const path = '/e/blog/2026-12-24-cheapest-vps-self-hosting-price-per-vcpu-gb.html';
+const title = 'Cheapest VPS for Self-Hosting in 2026: Price per vCPU and per GB of RAM, 6 Hosts';
+const description = 'Six VPS providers priced on the same 4 vCPU / 8 GB size, converted to a price per vCPU and per GB of RAM, with the date each price was read. Contabo vs Hetzner, OVH, Vultr, Linode and DigitalOcean.';
+const hero = 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80&auto=format&fit=crop';
+const faq = [
+  ['What is the cheapest VPS for self-hosting in 2026?', 'On the same 4 vCPU / 8 GB size, Contabo Cloud VPS 4 was the cheapest of the six hosts we read: €5.76 a month for the first 24 months (list €6.40), which is €1.44 per vCPU and €0.72 per GB of RAM, excl. VAT, read on 9 December 2026. OVH VPS-2 was next at €7.21 and Hetzner CX33 at €8.99.'],
+  ['Contabo vs Hetzner: which is cheaper?', 'Contabo, by €3.23 a month on the 8 GB size (€5.76 against €8.99 excl. VAT on our readings), or about €77 over 24 months. Hetzner publishes NVMe storage and a notice that existing servers keep their price unless rescaled. Contabo gives more disk (100 GB SSD against 80 GB NVMe). We did not benchmark CPU or disk speed, so the price comparison says nothing about performance.'],
+  ['Is a price per vCPU a fair comparison?', 'Only between plans with the same core count and RAM, which is why every host here is read on 4 vCPU / 8 GB. vCPUs are shared threads at most of these hosts, and a vCPU at one host is not the same speed as at another. Price per GB of RAM is usually the fairer number for self-hosting, because memory is what runs out first.'],
+  ['How much RAM does a self-hosted server need?', '2 GB runs a reverse proxy and one or two light apps. 4 GB fits an app, a Postgres database and a proxy in Docker. 8 GB is comfortable once you add a build step, a queue, or a second app. Pick the smallest size that fits with headroom: a server that swaps costs more in time than the extra RAM costs in money.'],
+  ['Are these prices final?', 'No. Hosts changed prices several times in 2026 (see our price-hike article). Each price below is the one displayed on the provider page or API on the date shown, excl. VAT, and can change without notice. Check the checkout page before paying.'],
+];
+---
+<Base title={title} description={description} path={path} type="article" image={hero} datePublished="2026-12-24">
+  <div class="reading">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/e">Guides</a><span>/</span>Cheapest VPS for self-hosting</nav>
+  <p class="kicker">Hosting · self-hosting · costs</p>
+  <h1>Cheapest VPS for self-hosting in 2026: price per vCPU and per GB of RAM</h1>
+  <div class="artmeta"><span>By Coldwast</span><span>Updated Dec 24, 2026</span><span>5 min read</span><span class="tag">#vps</span></div>
+  <nav class="toc" id="toc"></nav>
+  <figure>
+    <img class="hero" src={hero} alt="Two server cabinets with mesh doors in a dark room, bundles of orange and teal network cables looping in front of rows of small green status lights" loading="eager" />
+  </figure>
+
+  <p><strong>The cheapest 4 vCPU / 8 GB VPS among the six hosts we priced is Contabo Cloud VPS 4 at €5.76 a month for the first 24 months, which works out to €1.44 per vCPU and €0.72 per GB of RAM (excl. VAT, read 9 December 2026).</strong> OVH VPS-2 and Hetzner CX33 follow at €7.21 and €8.99. Vultr, Linode and DigitalOcean list the same size at $40 to $48, roughly five to seven times the price per GB.</p>
+
+  <h2>Price per vCPU and per GB, six hosts, one size</h2>
+  <p>Every plan below has 4 vCPU and 8 GB of RAM, so the two ratios are the monthly price divided by 4 and by 8. Prices are monthly, excl. VAT, as displayed on the provider's page or public API on the date shown. Dollar and euro prices are not converted into each other.</p>
+  <table>
+    <thead><tr><th>Host and plan</th><th>Per month</th><th>Per vCPU</th><th>Per GB RAM</th><th>Disk</th><th>Read on</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Contabo Cloud VPS 4</strong></td><td>€5.76 (first 24 months, list €6.40)</td><td>€1.44</td><td>€0.72</td><td>100 GB SSD</td><td>9 Dec 2026</td></tr>
+      <tr><td>OVH VPS-2</td><td>from €7.21 (commitment)</td><td>€1.80</td><td>€0.90</td><td>75 GB NVMe</td><td>21 Nov 2026</td></tr>
+      <tr><td>Hetzner CX33</td><td>€8.99 incl. IPv4 (marked not available)</td><td>€2.25</td><td>€1.12</td><td>80 GB NVMe</td><td>18 Nov 2026</td></tr>
+      <tr><td>Vultr vc2-4c-8gb</td><td>$40</td><td>$10.00</td><td>$5.00</td><td>160 GB</td><td>24 Dec 2026 (public API)</td></tr>
+      <tr><td>Linode g6-standard-4</td><td>$48</td><td>$12.00</td><td>$6.00</td><td>160 GB</td><td>24 Dec 2026 (public API)</td></tr>
+      <tr><td>DigitalOcean Basic</td><td>$48</td><td>$12.00</td><td>$6.00</td><td>160 GiB</td><td>18 Nov 2026</td></tr>
+    </tbody>
+  </table>
+  <p>Using the list price instead of the 24-month promo, Contabo is €6.40, or €1.60 per vCPU and €0.80 per GB: still the lowest of the six. The OVH price assumes the commitment its "from" price requires. Hetzner's own page marked the CX33 as not available on the day we read it, so check stock before planning around it.</p>
+
+  <h2>Contabo vs Hetzner on this size</h2>
+  <p>Contabo is €3.23 a month cheaper (€5.76 against €8.99), about €77 over 24 months, and gives 100 GB of SSD against 80 GB of NVMe. Hetzner's notice of 15 June 2026 says existing servers keep their price unless rescaled, which matters if you already run one. We did not benchmark CPU or disk speed on either, so this is a price comparison, not a performance ranking. The full history of the 2026 increases is in <a href="/e/blog/2026-12-23-vps-price-hikes-2026-8gb-server.html">VPS price hikes in 2026</a>.</p>
+
+  <h2>Which size to take for self-hosting</h2>
+  <ul>
+    <li><strong>2 GB:</strong> a reverse proxy and one or two light apps.</li>
+    <li><strong>4 GB:</strong> an app, Postgres and a proxy in Docker. Contabo has no 4 GB Cloud VPS, its entry point is 8 GB.</li>
+    <li><strong>8 GB:</strong> room for a build step, a queue or a second app. Compiling large projects also lands here, see our <a href="/e/blog/2026-06-14-ghc-compiler-guide.html">GHC compiler guide</a>.</li>
+  </ul>
+  <p>New to renting a server? Start with <a href="/e/blog/2026-06-19-what-is-a-vps.html">what a VPS is</a> and what you get with root access.</p>
+
+  <div class="affbox" id="selfhost-vps">
+    <p><strong>Lowest price per GB of RAM in this comparison:</strong> Contabo Cloud VPS 4, €5.76 a month on our reading of 9 December. Contabo prices vary by region and are shown at checkout.</p>
+    <p><a class="go" href="/go/vps.html?src=selfhost-table" rel="sponsored nofollow noopener" target="_blank">See Contabo Cloud VPS →</a></p>
+    <p class="disc">Affiliate link: we may earn a commission at no cost to you. Prices are those displayed by each provider on the dates shown, excl. VAT, and can change without notice.</p>
+  </div>
+
+  <h2>FAQ</h2>
+  {faq.map(([q, a]) => (<p><strong>{q}</strong> {a}</p>))}
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  })} />
+
+  <div class="note">Independent, community-maintained guide. <strong>coldwa.st</strong> is a programming-resources site. Figures come from provider pages, notices and public APIs read on the dates given.</div>
+  </div>
+</Base>
