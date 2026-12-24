@@ -48,6 +48,21 @@ ghc --version</code></pre>
   </ul>
   <p>Compila direttamente con <code>ghc -O2 Main.hs</code>, ma per tutto ciò che supera un singolo file piloterai GHC tramite uno strumento di build.</p>
 
+  <h2>Quanto server serve per compilare con GHC</h2>
+  <p>GHC consuma molta memoria. Compilare un progetto con dipendenze pesanti (<code>lens</code>, <code>pandoc</code>, <code>aeson</code> con molte istanze) può richiedere più di 2 GB di RAM per un solo modulo, e <code>-j</code> compila più moduli insieme, quindi il picco di memoria cresce con il numero di job paralleli. Su un VPS piccolo il sintomo è una build terminata dall’OOM killer del kernel, non un errore chiaro di GHC. Regola pratica: 2 GB per progetti piccoli e script, 4 GB per un tipico servizio web, 8 GB se compili con <code>-j4</code> o grandi alberi di dipendenze da zero.</p>
+  <div class="affbox" id="ghc-vps">
+  <table>
+    <thead><tr><th>Uso</th><th>Droplet DigitalOcean</th><th>Cloud VPS Contabo</th></tr></thead>
+    <tbody>
+      <tr><td>Runner CI usa e getta</td><td>Fatturato al secondo (minimo 60 s), da eliminare dopo la build</td><td>Durata mensile, per una macchina che resta accesa</td></tr>
+      <tr><td>Servizio web Haskell o GHCi su un server</td><td>Basic 2 GB, 12 $/mese prezzo di listino</td><td>Il piano base ha già 8 GB</td></tr>
+      <tr><td>Build parallele (<code>-j4</code>)</td><td>Basic 4 GB a 24 $/mese, o 8 GB</td><td>Piano base da 8 GB, la RAM più economica per euro</td></tr>
+    </tbody>
+  </table>
+  <p><a class="go" href="/go/vps.html?src=ghc-table-it" rel="sponsored nofollow noopener" target="_blank">Vedi i Cloud VPS Contabo →</a> <a class="go2" style="margin-left:12px;font-weight:700" href="/go/cloud.html?src=ghc-table-it" rel="sponsored nofollow noopener" target="_blank">Vedi i Droplet DigitalOcean</a></p>
+  <p class="disc">Link di affiliazione: possiamo ricevere una commissione senza costi aggiuntivi per te. Prezzi DigitalOcean verificati sulla pagina dei prezzi il 22 dicembre 2026 (listino USA, tasse escluse), i prezzi Contabo variano per regione e sono mostrati all’ordine.</p>
+  </div>
+
   <h2>Come GHC si integra con Cabal e Stack</h2>
   <p>Raramente chiami <code>ghc</code> a mano su un progetto. <strong>Cabal</strong> e <strong>Stack</strong> risolvono le dipendenze e invocano GHC con le opzioni giuste e il giusto database di pacchetti per te - vedi il contesto del modello di build in <a href="/it/e/blog/2017-09-09-Cabal-2-0.html">Cabal 2.0</a> e la storia dell'isolamento nelle <a href="/it/e/blog/2013-08-20-Cabal-sandbox.html">sandbox Cabal</a>. Anche l'Haskell Language Server esegue GHC dietro le quinte per fornire al tuo editor tipi e diagnostiche - vedi la nostra <a href="/it/e/blog/2026-06-14-haskell-language-server.html">guida HLS</a>.</p>
 
