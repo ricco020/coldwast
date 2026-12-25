@@ -113,4 +113,4 @@ Each line arrived when it was written, without any setting.
 - Test it: start the service, `journalctl -u myapp -f`, and check that the first line appears before the program exits.
 - Run `systemctl stop` once and check that the last lines before the stop are in the journal.
 
-The [coldwa.st systemd service file generator](https://coldwa.st/systemd-service-generator.html) builds a Python, Node.js, Go or Java unit with `WorkingDirectory` and start limits set. For a Python service, add the `Environment=PYTHONUNBUFFERED=1` line to what it gives you.
+The [coldwa.st systemd service file generator](https://coldwa.st/systemd-service-generator.html) builds a Python, Node.js, Go or Java unit with `WorkingDirectory` and start limits set. When the command looks like Python (python, gunicorn, uvicorn, celery), it adds `Environment=PYTHONUNBUFFERED=1` on its own and tells you why.
