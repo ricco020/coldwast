@@ -145,6 +145,10 @@ PORT=3000</textarea></label>
         else W.push(['', fill(S.w_bare, first)]);
       }
     }
+    // systemd lit % comme un specificateur (%H = nom d hote, %M = image OS, %F = refus de l unite) :
+    // on double chaque % isole, sauf %i et %I dans une unite modele (nom@).
+    var pct = function(x){ return x.replace(/%%|%(.)?/g, function(t, c){ if (t === '%%') return t; if (c && /[iI]/.test(c) && name.indexOf('@') !== -1) return t; return '%%' + (c || ''); }); };
+    execOut = pct(execOut);
     if (!user || user === 'root') W.push(['', S.w_root]);
     if (type === 'forking') W.push(['', S.w_forking]);
     if (type === 'notify') W.push(['', S.w_notify]);
@@ -157,7 +161,7 @@ PORT=3000</textarea></label>
       var k = l.split('=')[0];
       if (k === 'PYTHONUNBUFFERED') hasPyUnbuf = true;
       if (/(PASS|SECRET|TOKEN|PRIVATE|API_?KEY|DATABASE_URL)/i.test(k)) W.push(['', fill(S.w_secret, k)]);
-      envLines.push('Environment=' + q(l));
+      envLines.push('Environment=' + pct(q(l)));
     });
     if (/python|gunicorn|uvicorn|celery/i.test(exec) && !hasPyUnbuf){
       envLines.unshift('Environment=PYTHONUNBUFFERED=1'); W.push(['', S.w_python]);
