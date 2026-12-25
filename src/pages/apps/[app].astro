@@ -1,12 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SELLING_APPS } from '../../data/android-apps.js';
+import IOS_LIVE from '../../data/ios-live.json';
 
 export function getStaticPaths() {
   return SELLING_APPS.map((app) => ({ params: { app: app.id }, props: { app } }));
 }
 
 const { app } = Astro.props;
+// App Store link only when the listing is actually for sale (scripts/ios-live.py), otherwise it is a 404
+const iosLive = !!app.asc && IOS_LIVE.live.includes(String(app.asc));
 
 const schema = JSON.stringify({
   "@context": "https://schema.org",
@@ -60,7 +63,7 @@ const schema = JSON.stringify({
       <a href={app.playUrl} rel="noopener" style="font-weight:600">
         Download on Google Play
       </a>
-      {app.asc && (
+      {iosLive && (
         <>
           {' '}
           &middot;{' '}

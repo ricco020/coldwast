@@ -71,7 +71,18 @@ const rootPath = path.replace(/^\/(fr|es|de|it|pt)(?=\/|$)/, '') || '/';
 // On an article page, only offer locales that actually have a translated page
 // (hasTx) - otherwise the switcher/hreflang point at non-existent /<loc>/ URLs
 // (404). Non-article pages (home, index, categories) exist in every locale.
-const availLocales = isArticle ? LOCALES.filter((l) => hasTx(rootPath, l)) : LOCALES;
+// English-only pages (app sheets, contact, privacy) and list pages beyond the
+// last page of a locale have no translation: never link a 404 alternate.
+const EN_ONLY = /^\/(apps\/|contact(\.html)?$|privacy(\.html)?$)/;
+const pageNum = (rootPath.match(/^\/page\/(\d+)/) || [])[1];
+const pagesIn = (l) => Math.max(1, Math.ceil(guides.filter((g) => hasTx(g.href, l)).length / 12));
+const availLocales = isArticle
+  ? LOCALES.filter((l) => hasTx(rootPath, l))
+  : EN_ONLY.test(rootPath)
+    ? ['en']
+    : pageNum
+      ? LOCALES.filter((l) => Number(pageNum) <= pagesIn(l))
+      : LOCALES;
 const switcher = availLocales.map((l) => ({
   code: l, label: l.toUpperCase(), href: localized(rootPath, l), on: l === lang,
 }));
