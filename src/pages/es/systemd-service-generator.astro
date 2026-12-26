@@ -30,7 +30,7 @@ import SystemdGen from '../../components/SystemdGen.astro';
   <table>
     <thead><tr><th>Estado</th><th>Significado</th><th>Solución habitual</th></tr></thead>
     <tbody>
-      <tr><td><code>203/EXEC</code></td><td>No se pudo ejecutar el programa</td><td>Ruta errónea, sin permiso de ejecución o script sin línea shebang</td></tr>
+      <tr><td><code>203/EXEC</code></td><td>No se pudo ejecutar el programa</td><td>Ruta errónea, sin permiso de ejecución o script sin línea shebang. Si el registro dice <em>No such file or directory</em> para un archivo que existe, falta el intérprete de su línea <code>#!</code>: típicamente un venv de Python que aún apunta a <code>python3.11</code> tras actualizar a Debian 13. Vuelva a crear el venv</td></tr>
       <tr><td><code>200/CHDIR</code></td><td>WorkingDirectory no existe o no es accesible</td><td>Créalo o comprueba que ProtectHome no lo oculta</td></tr>
       <tr><td><code>217/USER</code></td><td>La cuenta de User= no existe</td><td>Ejecuta la línea <code>useradd</code> de arriba</td></tr>
       <tr><td><code>226/NAMESPACE</code></td><td>No se pudo montar el aislamiento</td><td>Una ruta de ReadWritePaths no existe: créala o ponle el prefijo <code>-</code></td></tr>

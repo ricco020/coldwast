@@ -30,7 +30,7 @@ import SystemdGen from '../../components/SystemdGen.astro';
   <table>
     <thead><tr><th>Status</th><th>Bedeutung</th><th>Übliche Lösung</th></tr></thead>
     <tbody>
-      <tr><td><code>203/EXEC</code></td><td>Das Programm konnte nicht ausgeführt werden</td><td>Falscher Pfad, fehlendes Ausführungsrecht oder Skript ohne Shebang-Zeile</td></tr>
+      <tr><td><code>203/EXEC</code></td><td>Das Programm konnte nicht ausgeführt werden</td><td>Falscher Pfad, fehlendes Ausführungsrecht oder Skript ohne Shebang-Zeile. Meldet das Journal <em>No such file or directory</em> für eine Datei, die existiert, fehlt der Interpreter aus ihrer <code>#!</code>-Zeile: typischerweise ein Python-venv, das nach dem Upgrade auf Debian 13 noch auf <code>python3.11</code> zeigt. venv neu anlegen</td></tr>
       <tr><td><code>200/CHDIR</code></td><td>WorkingDirectory fehlt oder ist nicht erreichbar</td><td>Anlegen oder prüfen, ob ProtectHome es ausblendet</td></tr>
       <tr><td><code>217/USER</code></td><td>Das Konto aus User= existiert nicht</td><td>Die <code>useradd</code>-Zeile oben ausführen</td></tr>
       <tr><td><code>226/NAMESPACE</code></td><td>Die Isolation konnte nicht eingerichtet werden</td><td>Ein Pfad in ReadWritePaths existiert nicht: anlegen oder mit <code>-</code> voranstellen</td></tr>

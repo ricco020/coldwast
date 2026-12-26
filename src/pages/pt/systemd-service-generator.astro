@@ -30,7 +30,7 @@ import SystemdGen from '../../components/SystemdGen.astro';
   <table>
     <thead><tr><th>Estado</th><th>Significado</th><th>Correção habitual</th></tr></thead>
     <tbody>
-      <tr><td><code>203/EXEC</code></td><td>Não foi possível executar o programa</td><td>Caminho errado, falta de permissão de execução ou script sem linha shebang</td></tr>
+      <tr><td><code>203/EXEC</code></td><td>Não foi possível executar o programa</td><td>Caminho errado, falta de permissão de execução ou script sem linha shebang. Se o journal diz <em>No such file or directory</em> para um arquivo que existe, falta o interpretador da sua linha <code>#!</code>: tipicamente um venv Python que ainda aponta para <code>python3.11</code> após a atualização para o Debian 13. Recrie o venv</td></tr>
       <tr><td><code>200/CHDIR</code></td><td>WorkingDirectory inexistente ou inacessível</td><td>Criá-lo, ou verificar que ProtectHome não o esconde</td></tr>
       <tr><td><code>217/USER</code></td><td>A conta de User= não existe</td><td>Executar a linha <code>useradd</code> acima</td></tr>
       <tr><td><code>226/NAMESPACE</code></td><td>Não foi possível montar o isolamento</td><td>Um caminho de ReadWritePaths não existe: criá-lo ou prefixá-lo com <code>-</code></td></tr>

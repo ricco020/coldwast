@@ -30,7 +30,7 @@ import SystemdGen from '../../components/SystemdGen.astro';
   <table>
     <thead><tr><th>Stato</th><th>Significato</th><th>Soluzione abituale</th></tr></thead>
     <tbody>
-      <tr><td><code>203/EXEC</code></td><td>Impossibile eseguire il programma</td><td>Percorso errato, permesso di esecuzione mancante o script senza riga shebang</td></tr>
+      <tr><td><code>203/EXEC</code></td><td>Impossibile eseguire il programma</td><td>Percorso errato, permesso di esecuzione mancante o script senza riga shebang. Se il journal dice <em>No such file or directory</em> per un file che esiste, manca l’interprete della sua riga <code>#!</code>: di solito un venv Python che punta ancora a <code>python3.11</code> dopo l’aggiornamento a Debian 13. Ricreare il venv</td></tr>
       <tr><td><code>200/CHDIR</code></td><td>WorkingDirectory mancante o non accessibile</td><td>Crearla, o verificare che ProtectHome non la nasconda</td></tr>
       <tr><td><code>217/USER</code></td><td>L'account di User= non esiste</td><td>Eseguire la riga <code>useradd</code> qui sopra</td></tr>
       <tr><td><code>226/NAMESPACE</code></td><td>Impossibile predisporre l'isolamento</td><td>Un percorso in ReadWritePaths non esiste: crearlo o anteporgli <code>-</code></td></tr>

@@ -30,7 +30,7 @@ import SystemdGen from '../components/SystemdGen.astro';
   <table>
     <thead><tr><th>Status</th><th>Meaning</th><th>Usual fix</th></tr></thead>
     <tbody>
-      <tr><td><code>203/EXEC</code></td><td>The program could not be executed</td><td>Wrong path, missing execute bit, or a script without a shebang line</td></tr>
+      <tr><td><code>203/EXEC</code></td><td>The program could not be executed</td><td>Wrong path, missing execute bit, or a script without a shebang line. If the log says <em>No such file or directory</em> for a file that exists, the interpreter in its <code>#!</code> line is gone: typically a Python venv still pointing at <code>python3.11</code> after an upgrade to Debian 13. Recreate the venv</td></tr>
       <tr><td><code>200/CHDIR</code></td><td>WorkingDirectory is missing or not accessible</td><td>Create it, or check that ProtectHome is not hiding it</td></tr>
       <tr><td><code>217/USER</code></td><td>The User= account does not exist</td><td>Run the <code>useradd</code> line above</td></tr>
       <tr><td><code>226/NAMESPACE</code></td><td>The sandbox could not be set up</td><td>A path in ReadWritePaths does not exist; create it or prefix it with <code>-</code></td></tr>

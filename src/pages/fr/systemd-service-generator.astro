@@ -30,7 +30,7 @@ import SystemdGen from '../../components/SystemdGen.astro';
   <table>
     <thead><tr><th>État</th><th>Signification</th><th>Correction habituelle</th></tr></thead>
     <tbody>
-      <tr><td><code>203/EXEC</code></td><td>Le programme n'a pas pu être exécuté</td><td>Mauvais chemin, bit d'exécution absent, ou script sans ligne shebang</td></tr>
+      <tr><td><code>203/EXEC</code></td><td>Le programme n'a pas pu être exécuté</td><td>Mauvais chemin, bit d'exécution absent, ou script sans ligne shebang. Si le journal dit <em>No such file or directory</em> pour un fichier qui existe, c’est l’interpréteur de sa ligne <code>#!</code> qui a disparu : typiquement un venv Python qui pointe encore vers <code>python3.11</code> après une mise à jour vers Debian 13. Recréez le venv</td></tr>
       <tr><td><code>200/CHDIR</code></td><td>WorkingDirectory absent ou inaccessible</td><td>Le créer, ou vérifier que ProtectHome ne le masque pas</td></tr>
       <tr><td><code>217/USER</code></td><td>Le compte User= n'existe pas</td><td>Lancer la ligne <code>useradd</code> ci-dessus</td></tr>
       <tr><td><code>226/NAMESPACE</code></td><td>L'isolation n'a pas pu être mise en place</td><td>Un chemin de ReadWritePaths n'existe pas : le créer ou le préfixer par <code>-</code></td></tr>
